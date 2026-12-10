@@ -54,6 +54,14 @@ The page file and sitemap entry are generated automatically. Unit tests check th
 Public contact details live in [`src/data/companyInfo.js`](../src/data/companyInfo.js).
 An empty value (`""`) hides that contact method and social link on the live site.
 
+## Search engine content
+
+- Page titles and descriptions: `src/data/seo.js`; service page titles: `seoTitle` in `src/data/servicesData.js`.
+- Structured data: the organisation in `index.html`, per-page data in `src/data/structuredData.js`.
+- `npm run build:pages` also writes each page's content into its HTML (`scripts/prerender.js`). Components must
+  render the same on first load as at build time: use `window`, the date or random values only in effects or event handlers.
+- For internal links, use `src/components/PageLink.jsx` so they point at the final URL (`/about/`).
+
 ## Search engine verification
 
 1. In Google Search Console, add a **URL prefix** property for `https://serenovatech.github.io/`

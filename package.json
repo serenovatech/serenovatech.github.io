@@ -8,7 +8,7 @@
     "server": "node server/app.js",
     "seed:admin": "node server/scripts/seedAdmin.js",
     "build": "vite build",
-    "build:pages": "vite build --mode ghpages",
+    "build:pages": "vite build --mode ghpages && vite build --mode ghpages --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "lint": "oxlint",
     "test": "node --test",
     "preview": "vite preview",

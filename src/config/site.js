@@ -1,3 +1,5 @@
+import { withTrailingSlash } from '../utils/pagePath.js';
+
 // Build-time switches for the public website.
 //
 // The GitHub Pages build (`npm run build:pages`, see .env.ghpages) is a purely
@@ -18,4 +20,9 @@ export const SITE_URL = import.meta.env.VITE_SITE_URL || '';
 // "/assets/logo.png" also works when the site is served from a sub-path such as /repo-name/.
 export function assetUrl(path) {
   return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+}
+
+// Final URL of an internal page: "/about" -> "/about/" on the static site.
+export function pagePath(to) {
+  return withTrailingSlash(to, IS_STATIC_SITE && !USE_HASH_ROUTER);
 }

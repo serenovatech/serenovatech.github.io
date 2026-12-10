@@ -1,5 +1,6 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import Link from '../components/PageLink';
 import { ChevronDown, ClipboardList, Layers, Mail, MessageCircle, ShieldCheck } from 'lucide-react';
 
 import { companyInfo } from '../data/companyInfo';

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import Link from './PageLink';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import { companyInfo } from '../data/companyInfo';
 import { assetUrl } from '../config/site';
@@ -7,7 +8,6 @@ import { assetUrl } from '../config/site';
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const navigate = useNavigate();
   const location = useLocation();
 
   // Solutions, How We Work and FAQ remain available from the footer.
@@ -54,12 +54,15 @@ export default function Header() {
     };
   }, [mobileMenuOpen]);
 
-  const handleNavClick = (item) => {
+  // Real links, so search engines can follow them and visitors can open them in a new tab.
+  const handleNavClick = (event, item) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     setMobileMenuOpen(false);
 
     if (location.pathname === '/' && item.sectionId) {
       const element = document.getElementById(item.sectionId);
       if (element) {
+        event.preventDefault();
         const headerOffset = 76;
         const elementPosition = element.getBoundingClientRect().top;
         const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
@@ -68,14 +71,12 @@ export default function Header() {
       }
     }
 
-    if (location.pathname === item.path) {
+    if (location.pathname.replace(/\/+$/, '') === item.path) {
       // Already on this page: there's no route change, so scroll up here.
+      event.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
     }
-
-    // ScrollToTop (App.jsx) resets the scroll once the new page renders.
-    navigate(item.path);
+    // Otherwise the link navigates and ScrollToTop (App.jsx) resets the scroll.
   };
 
   return (
@@ -102,15 +103,16 @@ export default function Header() {
           {navItems.map((item) => {
             const active = isActive(item);
             return (
-              <button
+              <Link
                 key={item.label}
+                to={item.path}
                 className={`nav-link ${active ? 'active' : ''}`}
                 aria-current={active ? 'page' : undefined}
-                onClick={() => handleNavClick(item)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', font: 'inherit' }}
+                onClick={(event) => handleNavClick(event, item)}
+                style={{ font: 'inherit' }}
               >
                 {item.label}
-              </button>
+              </Link>
             );
           })}
         </nav>
@@ -147,15 +149,16 @@ export default function Header() {
       >
         <nav className="mobile-drawer-links" aria-label="Mobile navigation">
           {navItems.map((item) => (
-            <button
+            <Link
               key={item.label}
+              to={item.path}
               className={`nav-link ${isActive(item) ? 'active' : ''}`}
               aria-current={isActive(item) ? 'page' : undefined}
-              onClick={() => handleNavClick(item)}
-              style={{ background: 'none', border: 'none', cursor: 'pointer', font: 'inherit', textAlign: 'left', width: '100%' }}
+              onClick={(event) => handleNavClick(event, item)}
+              style={{ font: 'inherit', textAlign: 'left', width: '100%' }}
             >
               {item.label}
-            </button>
+            </Link>
           ))}
         </nav>
         <div className="mobile-drawer-cta">

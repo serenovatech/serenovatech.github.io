@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from './PageLink';
 import { companyInfo } from '../data/companyInfo';
 import { 
   ArrowUp, 
@@ -87,6 +87,8 @@ export default function Footer({ onOpenPolicy }) {
               <li><Link to="/services/website-development">Custom Web Development</Link></li>
               <li><Link to="/services/website-deployment-maintenance">Deployment & Maintenance</Link></li>
               <li><Link to="/services/cloud-server-management">Cloud VPS Management</Link></li>
+              <li><Link to="/services/windows-server-infrastructure">Windows Server Support</Link></li>
+              <li><Link to="/services/network-setup-troubleshooting">Network & Wi-Fi Support</Link></li>
               <li><Link to="/services/it-infrastructure-consulting">IT Infrastructure Consulting</Link></li>
             </ul>
           </div>
@@ -125,7 +127,8 @@ export default function Footer({ onOpenPolicy }) {
 
         {/* Bottom Footer */}
         <div className="footer-bottom">
-          <div>
+          {/* The pre-rendered year can be older than the visitor's. */}
+          <div suppressHydrationWarning>
             © {currentYear} Serenova Tech. All rights reserved. Reliable IT Infrastructure & Web Engineering.
           </div>
 

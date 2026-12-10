@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from '../components/PageLink';
 import {
   ArrowRight, Code2, FileCheck2, Globe, MessageCircleQuestion, MessagesSquare, Server, ShieldAlert, UserRound,
   Wifi, Wrench
@@ -69,8 +69,8 @@ export default function HomePage({ finalSection }) {
               Websites and IT Support for Small Businesses, Explained Simply.
             </h1>
             <p className="pg-hero-text">
-              We build websites, keep them online and secure, and fix server, cloud and network problems. You get clear
-              advice in plain language, with no technical jargon.
+              Based in Sri Lanka and available worldwide, we build websites, keep them online and secure, and
+              fix server, cloud and network problems. You get clear advice in plain language, with no technical jargon.
             </p>
             <div className="pg-actions">
               <Link to="/contact" className="btn btn-primary">
