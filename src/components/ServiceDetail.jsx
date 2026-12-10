@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import Link from './PageLink';
 import { api } from '../admin/services/api';
 import { servicesData } from '../data/servicesData';
+import { IS_STATIC_SITE } from '../config/site';
 import { 
   Server, 
   Globe, 
@@ -33,12 +35,16 @@ const iconMap = {
 
 export default function ServiceDetail({ onOpenConsultation }) {
   const { slug } = useParams();
-  const navigate = useNavigate();
-  const [service, setService] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [apiService, setService] = useState(null);
+  const [loading, setLoading] = useState(!IS_STATIC_SITE);
   const [allServices, setAllServices] = useState(servicesData);
 
+  // The static site has no API: use the bundled content straight away, so it is in the pre-rendered page.
+  const service = IS_STATIC_SITE ? servicesData.find(s => s.slug === slug) || servicesData[0] : apiService;
+
   useEffect(() => {
+    if (IS_STATIC_SITE) return;
+
     async function loadService() {
       setLoading(true);
       try {

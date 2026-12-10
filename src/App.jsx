@@ -7,7 +7,7 @@ import './styles/components.css';
 
 import { AuthProvider } from './admin/context/AuthContext';
 import { SiteProvider } from './context/SiteContext';
-import { IS_STATIC_SITE, USE_HASH_ROUTER } from './config/site';
+import { IS_STATIC_SITE, USE_HASH_ROUTER, pagePath } from './config/site';
 import { metaForPath } from './data/seo';
 import usePageMeta from './hooks/usePageMeta';
 
@@ -80,7 +80,7 @@ function PublicWebsite() {
     const service = typeof serviceName === 'string' ? serviceName : '';
     if (IS_STATIC_SITE) {
       // No API for the consultation modal: send visitors to the Contact page form instead.
-      navigate('/contact', { state: { service } });
+      navigate(pagePath('/contact'), { state: { service } });
       return;
     }
     setConsultationService(service);
@@ -151,13 +151,14 @@ function PublicWebsite() {
   );
 }
 
-const Router = USE_HASH_ROUTER ? HashRouter : BrowserRouter;
+const BrowserAppRouter = USE_HASH_ROUTER ? HashRouter : BrowserRouter;
 
-export default function App() {
+// `Router` is replaced by StaticRouter when pages are pre-rendered (src/entry-server.jsx).
+export default function App({ Router = BrowserAppRouter, routerProps = {} }) {
   return (
     <AuthProvider>
       <SiteProvider>
-        <Router>
+        <Router {...routerProps}>
           <Routes>
             {/* The admin CMS needs the Express API, so it is left out of the static site. */}
             {!IS_STATIC_SITE && (

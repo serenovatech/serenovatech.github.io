@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from '../components/PageLink';
 import {
   ArrowRight, CheckCircle2, Code2, CloudUpload, Compass, GitBranch, GraduationCap,
   Layers, Lightbulb, Lock, MessagesSquare, Network, Server, ShieldCheck, Target, Terminal, Users

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from './PageLink';
 import { ArrowRight } from 'lucide-react';
 import '../styles/pages.css';
 

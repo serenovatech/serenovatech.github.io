@@ -23,7 +23,7 @@ function setMetaContent(html, attr, key, value) {
   return html.replace(pattern, `$1${escapeAttr(value)}$2`);
 }
 
-export function applyPageMeta(html, { title, description, url, noindex = false }) {
+export function applyPageMeta(html, { title, description, url, structuredData, noindex = false }) {
   let out = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeAttr(title)}</title>`);
   out = setMetaContent(out, 'name', 'title', title);
   out = setMetaContent(out, 'name', 'description', description);
@@ -33,11 +33,22 @@ export function applyPageMeta(html, { title, description, url, noindex = false }
     for (const key of ['og:url', 'twitter:url']) out = setMetaContent(out, 'property', key, url);
     out = out.replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, `$1${escapeAttr(url)}$2`);
   }
+  if (structuredData) {
+    const json = JSON.stringify(structuredData).replace(/</g, '\\u003c');
+    out = out.replace('</head>', () => `  <script type="application/ld+json">${json}</script>\n  </head>`);
+  }
   if (noindex) {
     out = out.replace(/<link\s+rel="canonical"[^>]*>\s*/, '');
     out = out.replace('</head>', '  <meta name="robots" content="noindex" />\n  </head>');
   }
   return out;
+}
+
+// Put a page's pre-rendered content inside the app's root element.
+export function injectContent(html, content) {
+  const root = '<div id="root"></div>';
+  if (!html.includes(root)) throw new Error('Empty root element not found');
+  return html.replace(root, () => `<div id="root">${content}</div>`);
 }
 
 export function buildSitemap(siteUrl, paths, lastmod) {

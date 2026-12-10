@@ -1,4 +1,5 @@
 // `plainDesc` is the jargon-free summary shown on cards and in search results;
+// `seoTitle` is the search-result title (what people search for); `title` is shown on the page.
 // `shortDesc`, `fullDesc` and the lists below are the technical detail for the service page.
 export const servicesData = [
   {
@@ -31,6 +32,7 @@ export const servicesData = [
     id: "nginx-web-hosting-support",
     slug: "nginx-web-hosting-support",
     title: "Nginx & Web Hosting Support",
+    seoTitle: "Nginx, SSL & Web Hosting Support",
     iconName: "Globe",
     category: "Web Infrastructure",
     plainDesc: "Website slow, showing errors or a \"Not secure\" warning? We fix the web server behind it and set up the padlock (SSL) for your domain.",
@@ -57,6 +59,7 @@ export const servicesData = [
     id: "website-development",
     slug: "website-development",
     title: "Custom Website Design & Development",
+    seoTitle: "Website Design & Development Sri Lanka",
     iconName: "Code2",
     category: "Web Development",
     plainDesc: "A fast, professional website that works well on phones and helps customers find your business, trust it and get in touch.",
@@ -83,6 +86,7 @@ export const servicesData = [
     id: "website-deployment-maintenance",
     slug: "website-deployment-maintenance",
     title: "Website Deployment & Ongoing Maintenance",
+    seoTitle: "Website Maintenance & Support",
     iconName: "Rocket",
     category: "Deployment & Maintenance",
     plainDesc: "We put your website online and look after it: regular backups, security updates and quick fixes, so you don't have to worry about it.",
@@ -109,6 +113,7 @@ export const servicesData = [
     id: "cloud-server-management",
     slug: "cloud-server-management",
     title: "Cloud & Virtual Server Management",
+    seoTitle: "Cloud & VPS Server Management",
     iconName: "Cloud",
     category: "Cloud Infrastructure",
     plainDesc: "We set up and manage your online servers (AWS, DigitalOcean and others), keep them secure and help you avoid paying for more than you need.",
@@ -135,6 +140,7 @@ export const servicesData = [
     id: "windows-server-infrastructure",
     slug: "windows-server-infrastructure",
     title: "Windows Server & Microsoft Infrastructure",
+    seoTitle: "Windows Server & Active Directory Support",
     iconName: "Monitor",
     category: "Windows Infrastructure",
     plainDesc: "Help with the Windows servers in your office: staff accounts and logins, remote desktop access, company web apps and regular updates.",
@@ -161,6 +167,7 @@ export const servicesData = [
     id: "network-setup-troubleshooting",
     slug: "network-setup-troubleshooting",
     title: "Network Setup & Troubleshooting",
+    seoTitle: "Office Network & Wi-Fi Support Sri Lanka",
     iconName: "Network",
     category: "Network Support",
     plainDesc: "Slow or unreliable office internet or Wi-Fi? We set up and fix routers, firewalls and safe remote access (VPN) for working from home.",
@@ -187,6 +194,7 @@ export const servicesData = [
     id: "it-infrastructure-consulting",
     slug: "it-infrastructure-consulting",
     title: "IT Infrastructure & Security Consulting",
+    seoTitle: "IT Consulting for Small Businesses",
     iconName: "ShieldCheck",
     category: "IT Consulting",
     plainDesc: "Not sure what technology you need? We review your current setup, explain the risks in plain language and give you a clear, honest plan.",

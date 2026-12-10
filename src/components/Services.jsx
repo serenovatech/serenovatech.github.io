@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import Link from './PageLink';
 import { servicesData } from '../data/servicesData';
 import { api } from '../admin/services/api';
 import { IS_STATIC_SITE } from '../config/site';

@@ -10,17 +10,17 @@ const DESCRIPTION_LIMIT = 158;
 
 export const pageMeta = {
   '/': {
-    title: 'Serenova Tech | IT Infrastructure, Server Support & Web Development',
+    title: 'IT Support & Website Development in Sri Lanka | Serenova Tech',
     description:
       'Websites and IT support for small businesses in Sri Lanka and worldwide: we build websites, keep them online and secure, and fix server and network problems.'
   },
   '/services': {
-    title: 'IT & Web Services | Serenova Tech',
+    title: 'IT Support, Hosting & Web Services | Serenova Tech',
     description:
       'Linux server support, NGINX web hosting, website development, deployment and maintenance, cloud servers, Windows Server, networking and IT consulting.'
   },
   '/solutions': {
-    title: 'Technology Solutions for Small Businesses | Serenova Tech',
+    title: 'IT Solutions for Small Businesses & Startups | Serenova Tech',
     description:
       'Practical technology solutions for small businesses, startups, agencies and freelancers that need reliable websites, servers and IT infrastructure.'
   },
@@ -30,7 +30,7 @@ export const pageMeta = {
       'Serenova Tech projects and hands-on experience: business websites, a poultry farm management application, Windows Server labs and network infrastructure work.'
   },
   '/about': {
-    title: 'About Serenova Tech | IT Infrastructure & Web Development in Sri Lanka',
+    title: 'About Serenova Tech | IT & Web Services in Sri Lanka',
     description:
       'Serenova Tech helps small businesses build reliable digital foundations with IT infrastructure support, Linux and NGINX administration and web development.'
   },
@@ -45,7 +45,7 @@ export const pageMeta = {
       'Plain answers to common questions about working with Serenova Tech: who we help, remote support, prices, quotes and what happens after a project.'
   },
   '/contact': {
-    title: 'Contact Serenova Tech | Website, Server & IT Support Enquiries',
+    title: 'Contact Serenova Tech | Get a Website or IT Support Quote',
     description:
       'Tell Serenova Tech about your website, Linux or NGINX server, hosting, networking or IT infrastructure project and explore a practical next step.'
   }
@@ -59,7 +59,7 @@ function trimDescription(text) {
 
 function serviceMeta(service) {
   return {
-    title: `${service.title} | ${SITE_NAME}`,
+    title: `${service.seoTitle || service.title} | ${SITE_NAME}`,
     description: trimDescription(service.plainDesc || service.shortDesc || service.fullDesc)
   };
 }

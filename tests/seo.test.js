@@ -2,7 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { metaForPath, pageMeta, publicPaths } from '../src/data/seo.js';
-import { applyPageMeta, buildRobots, buildSitemap, pageFile, pageUrl } from '../scripts/static-pages.js';
+import { structuredDataFor } from '../src/data/structuredData.js';
+import { withTrailingSlash } from '../src/utils/pagePath.js';
+import { applyPageMeta, buildRobots, buildSitemap, injectContent, pageFile, pageUrl } from '../scripts/static-pages.js';
 
 const SITE = 'https://serenovatech.github.io/';
 
@@ -68,4 +70,31 @@ test('sitemap lists every page once and robots points to it', () => {
   assert.ok(xml.includes(`<loc>${SITE}about/</loc>`));
   assert.ok(xml.includes('<lastmod>2026-10-28</lastmod>'));
   assert.equal(buildRobots(SITE), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
+});
+
+test('titles are short enough to show in search results', () => {
+  for (const path of publicPaths()) {
+    const { title } = metaForPath(path);
+    assert.ok(title.length <= 65, `${path} title is ${title.length} chars`);
+  }
+});
+
+test('service pages describe the service and breadcrumb trail', () => {
+  const path = '/services/linux-server-support';
+  const data = structuredDataFor(path, { ...metaForPath(path), siteUrl: SITE, urlFor: (to) => pageUrl(SITE, to) });
+  const byType = (type) => data['@graph'].find((node) => node['@type'] === type);
+  assert.equal(byType('Service').url, `${SITE}services/linux-server-support/`);
+  assert.equal(byType('BreadcrumbList').itemListElement.length, 3);
+});
+
+test('content is injected literally and only into an empty root', () => {
+  assert.equal(injectContent('<div id="root"></div>', "<p>$& $1</p>"), '<div id="root"><p>$& $1</p></div>');
+  assert.throws(() => injectContent('<div id="root">x</div>', 'y'));
+});
+
+test('internal links use the final page URL on the static site', () => {
+  assert.equal(withTrailingSlash('/about', true), '/about/');
+  assert.equal(withTrailingSlash('/', true), '/');
+  assert.equal(withTrailingSlash('/about?x=1#y', true), '/about/?x=1#y');
+  assert.equal(withTrailingSlash('/about', false), '/about');
 });

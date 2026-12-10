@@ -3,6 +3,7 @@ import path from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 import { metaForPath, publicPaths } from './src/data/seo.js'
+import { structuredDataFor } from './src/data/structuredData.js'
 import { applyPageMeta, buildRobots, buildSitemap, pageFile, pageUrl } from './scripts/static-pages.js'
 
 // index.html uses __PLACEHOLDER__ tokens for values that differ per deployment
@@ -28,6 +29,7 @@ function htmlPlaceholders(values) {
 // of index.html for every public page (about/index.html, contact/index.html, …)
 // with that page's title, description and canonical URL. Search engines and link
 // previews then see the right details, and every page URL returns HTTP 200.
+// scripts/prerender.js then adds each page's content.
 // Also writes 404.html (served by GitHub Pages for unknown URLs), sitemap.xml and robots.txt.
 function staticPages(siteUrl) {
   return {
@@ -42,7 +44,8 @@ function staticPages(siteUrl) {
         const meta = metaForPath(route)
         const file = path.join(outDir, pageFile(route))
         fs.mkdirSync(path.dirname(file), { recursive: true })
-        fs.writeFileSync(file, applyPageMeta(template, { ...meta, url: pageUrl(siteUrl, route) }))
+        const structuredData = structuredDataFor(route, { ...meta, siteUrl, urlFor: (to) => pageUrl(siteUrl, to) })
+        fs.writeFileSync(file, applyPageMeta(template, { ...meta, url: pageUrl(siteUrl, route), structuredData }))
       }
 
       // The app still loads on unknown URLs and its catch-all route sends visitors home.
@@ -56,7 +59,7 @@ function staticPages(siteUrl) {
 }
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
   // The static GitHub Pages build reads its settings from deploy/github-pages/
   // only, so the server's .env (secrets, NODE_ENV=development) never affects it.
   const envDir = mode === 'ghpages' ? 'deploy/github-pages' : process.cwd()
@@ -73,8 +76,9 @@ export default defineConfig(({ mode }) => {
         __GOOGLE_SITE_VERIFICATION__: env.VITE_GOOGLE_SITE_VERIFICATION,
         __BING_SITE_VERIFICATION__: env.VITE_BING_SITE_VERIFICATION
       }),
-      env.VITE_STATIC_SITE === 'true' && env.VITE_SITE_URL && staticPages(env.VITE_SITE_URL)
+      !isSsrBuild && env.VITE_STATIC_SITE === 'true' && env.VITE_SITE_URL && staticPages(env.VITE_SITE_URL)
     ],
+    build: { copyPublicDir: !isSsrBuild },
     server: {
       port: 5173,
       proxy: {
